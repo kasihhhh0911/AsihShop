@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Baju - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        nav ul li a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #home {
+            background: rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        #home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        #home p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+        }
+        #produk {
+            background: white;
+            padding: 5rem 0;
+        }
+        #produk h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        .produk-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .produk-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .produk-item:hover {
+            transform: translateY(-10px);
+        }
+        .produk-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .produk-item h3 {
+            padding: 1rem;
+            font-size: 1.5rem;
+        }
+        .produk-item p {
+            padding: 0 1rem;
+            color: #666;
+        }
+        .btn-pesan {
+            display: block;
+            margin: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-pesan:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+        #contact {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        #contact h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        form button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        form button:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#produk">Produk</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="index.html">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h1>Toko Baju</h1>
+            <p>Koleksi baju terbaik untuk gaya hidup modern Anda.</p>
+        </div>
+    </section>
+
+    <section id="produk">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="produk-list">
+                <div class="produk-item">
+                    <img src="kemeja.jpeg" alt="Kemeja">
+                    <h3>Kemeja</h3>
+                    <b class="product-price">RP.59.000</b> 
+                    <p>kemeja ini sangat, cocok untuk acara formal maupun kasual, serta bisa digunakan oleh perempuan maupun laki-laki dan pakaian ini juga cocok untuk couple dengan pasanganmu.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="abaya.png" alt="abaya">
+                    <h3>Abaya</h3>
+                     <b class="product-price">RP.180.000</b> 
+                    <p>Abaya hitam sering kali memiliki berbagai desain, mulai dari model polos yang sederhana untuk sehari-hari hingga yang mewah dengan bordir, payet, atau kombinasi bahan.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="oversize.jpg" alt="baju oversize">
+                    <h3>Baju Oversize</h3>
+                    <b class="product-price">RP.39.000</b> 
+                    <p>Baju oversize dengan desain modern dan potongan longgar yang memberikan kenyamanan maksimal. Dibuat dari bahan katun lembut yang adem dan menyerap keringat, cocok untuk cewe.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="kombi.jpg" alt="vest switer">
+                    <h3>Vest Switer</h3>
+                    <b class="product-price">RP.78.000</b> 
+                    <p>Vest sweater bergaya kasual dengan desain simple dan menarik. Terbuat dari bahan rajut lembut yang hangat, nyaman, dan tidak mudah melar. baju ini sangat cocok untuk bepergian.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="marina.jpg" alt="baju bianca blouse vest">
+                    <h3>Blouse Vest</h3>
+                    <b class="product-price">RP.45.000</b> 
+                    <p>Bajunya menggabungkan blus utama berwarna hitam dengan detail rompi (vest) berwarna putih di bagian dada dan bahu.
+                       Bagian rompi putih dihiasi dengan motif pita.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="baju lotso.jpg" alt="baju lotso">
+                    <h3>Baju Lotso</h3>
+                    <b class="product-price">RP.38.000</b> 
+                    <p>Baju simple dengan motif karakter Lotso yang lucu dan menggemaskan. Terbuat dari bahan katun lembut yang adem dan nyaman dipakai sepanjang hari. Desain oversized kasual membuat tampilan terlihat santai namun tetap stylish.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="kebaya.jpg" alt="kebaya kutu baru">
+                    <h3>Kebaya Kutu Baru</h3>
+                    <b class="product-price">RP.250.000</b> 
+                    <p>Kebaya kutu baru dengan desain sederhana namun elegan, cocok untuk acara formal maupun semi-formal. Terbuat dari bahan ringan dan nyaman, dengan potongan klasik yang mudah dipadukan dengan kain atau rok.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="jaket.jpg" alt="jaket olahraga">
+                    <h3>Jaket Olahraga</h3>
+                    <b class="product-price">RP.56.000</b> 
+                    <p>Jaket olahraga dengan desain simple dan fungsional, cocok untuk aktivitas harian maupun olahraga. Terbuat dari bahan ringan dan breathable yang nyaman untuk dipakai untuk olahraga.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="celcius.jpeg" alt="baju celcius">
+                    <h3>Baju Celcius</h3>
+                    <b class="product-price">RP.190.000</b> 
+                    <p>Baju Celsius dengan desain simple dan minimalis, nyaman dipakai untuk aktivitas sehari-hari. Terbuat dari bahan katun lembut yang adem dan ringan, dan nyaman untuk dipakai. Potongan regular fit membuat tampilan rapi namun tetap santai.</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <div class="produk-item">
+                    <img src="switer rajut.jpg" alt="switer rajut">
+                    <h3>Switer Rajut</h3>
+                    <b class="product-price">RP.89.000</b> 
+                    <p>Sweater rajut dengan desain simple dan nyaman dipakai sehari-hari. Terbuat dari bahan rajut lembut yang hangat dan ringan, cocok untuk dipadukan dengan celana atau rok favoritmu. Model minimalis memberikan kesan santai namun tetap stylish</p>
+                    <button class="btn-pesan">Pesan</button>
+                </div>
+                <script src="js.js"></script>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Hubungi Kami</h2>
+            <form id="contactForm">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="alamat">Alamat</label>
+                <input type="text" id="alamat" name="alamat" required>
+
+                <label for="pesanan">Pesanan</label>
+                <textarea id="pesanan" name="pesanan" rows="4" required></textarea>
+
+                <button type="submit">Kirim</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Animasi untuk tombol pesan
+        const btnPesan = document.querySelectorAll('.btn-pesan');
+        btnPesan.forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'scale(1.1)';
+                btn.style.boxShadow = '0 4px 20px rgba(102, 126, 234, 0.4)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = 'none';
+            });
+            btn.addEventListener('click', () => {
+                alert('Pesanan Anda telah diterima! Kami akan menghubungi Anda segera.');
+                // Tambahan: Gulir ke bagian contact
+                const contactSection = document.getElementById('contact');
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Smooth scroll untuk navigasi
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Form submit handler
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah dikirim.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
